@@ -1,4 +1,5 @@
 import "server-only";
+import { randomInt } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { isFeatureEnabled } from "@/lib/featureFlags";
@@ -47,9 +48,9 @@ export type CheckEmailOtpResult =
   | { ok: true }
   | { ok: false; error: CheckEmailOtpError };
 
-/** Six-digit numeric code, zero-padded. */
+/** Six-digit numeric code from a CSPRNG (Math.random is predictable). */
 function generateCode(): string {
-  return String(Math.floor(100000 + Math.random() * 900000));
+  return String(randomInt(100000, 1000000));
 }
 
 /**

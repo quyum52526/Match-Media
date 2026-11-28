@@ -842,6 +842,8 @@
     "errors": {
       "UNAUTH": "Please log in again.",
       "INVALID_NUMBER": "Enter a valid Bangladeshi mobile number.",
+      "SEND_FAILED": "We couldn't send the SMS. Please try again in a minute.",
+      "NUMBER_TAKEN": "This number is already linked to another account.",
       "RATE_LIMITED": "Please wait a moment before requesting another code.",
       "ALREADY": "Your number is already verified.",
       "NO_CODE": "No active code. Request a new one.",
