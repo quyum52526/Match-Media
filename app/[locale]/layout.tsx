@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  Hind_Siliguri,
-  Fraunces,
-  Plus_Jakarta_Sans,
-  Noto_Serif_Bengali,
-} from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
@@ -23,38 +17,17 @@ import { CallProviderMount } from "@/components/calls/CallProviderMount";
 import { GuestModeProvider } from "@/components/auth/GuestModeContext";
 import { getViewerId } from "@/lib/session";
 import { isGuestSession } from "@/lib/guest";
+import {
+  fraunces,
+  hindSiliguriBengali,
+  hindSiliguriLatin,
+  jakarta,
+  notoSerifBengali,
+} from "../fonts/fonts";
 import "../globals.css";
 
-// Bengali body (Hind Siliguri is not a variable font — declare explicit weights)
-const hindSiliguri = Hind_Siliguri({
-  subsets: ["bengali"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-hind",
-  display: "swap",
-});
-
-// --- Brand v1.0 fonts ---
-// Headings (EN): Fraunces — an elegant serif for the premium, respectful tone.
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-// Body (EN): Plus Jakarta Sans.
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-// Headings (BN): Noto Serif Bengali — the serif pairing for Bengali display text.
-const notoSerifBengali = Noto_Serif_Bengali({
-  subsets: ["bengali"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-noto-bengali",
-  display: "swap",
-});
+// Brand fonts are self-hosted (app/fonts/fonts.ts) so the build never fetches
+// from Google Fonts. See that file for why.
 
 export async function generateMetadata({
   params,
@@ -126,7 +99,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${hindSiliguri.variable} ${fraunces.variable} ${jakarta.variable} ${notoSerifBengali.variable}`}
+      className={`${hindSiliguriBengali.variable} ${hindSiliguriLatin.variable} ${fraunces.variable} ${jakarta.variable} ${notoSerifBengali.variable}`}
     >
       <body className={`${bodyFont} bg-canvas text-ink antialiased`}>
         <NextIntlClientProvider>

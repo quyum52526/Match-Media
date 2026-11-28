@@ -8,6 +8,10 @@
   /* In-page anchor navigation (e.g. Terms sidebar) slides instead of jumping. */
   html {
     scroll-behavior: smooth;
+    /* Hind Siliguri ships as two self-hosted subset families (app/fonts/fonts.ts).
+       Latin first, so digits and spaces in Bengali text keep Hind's Latin
+       glyphs; Bengali code points fall through to the Bengali file. */
+    --font-hind: var(--font-hind-latin), var(--font-hind-bengali);
   }
 
   /* A rotated card, a wide carousel item or a long unbroken string can push the
